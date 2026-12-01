@@ -28,6 +28,55 @@ The diagnostic recommends a level; students may choose any level. The professor 
 All shared instructions are below. The three level documents contain detailed technical requirements; A.md also contains the A-level guardrail and research paper requirements. Templates and report files are working forms to complete.
 
 
+## Advanced AI Math Tutor — Week 14
+
+Use Python 3.12. Install the packages with `python -m pip install -r requirements.txt`.
+Set `OPENAI_API_KEY` in your local `.env` for a live session. Start the tutor with
+`python -m src.tool_agent`. Ask for whole numbers or fractions. To ask for a
+math explanation during practice, enter `/ask What is a common denominator?`.
+Enter `/progress` to see your saved counts and difficulty or `/quit` to stop.
+Run the offline tests with `python -m pytest -q`.
+
+LangGraph keeps the goal, public problem, progress, and limits in typed state.
+It checks the input and plans the first action. The model selects a tool.
+Python checks the tool name and arguments before it runs the tool. After a valid
+answer, Python saves progress and chooses the next action. A wrong answer keeps
+the same problem. A correct answer in terminal practice opens a new problem on
+the same topic in the same turn. The model sees the check result and the new
+difficulty before it selects the next tool. Python uses the saved difficulty
+for whole numbers. After a tool runs, the model can see its public result and
+choose whether to show a short tutor tip. Python keeps the original problem or
+verification message if the model fails or tries to change it.
+
+Each request or answer runs for at most five steps, two tool calls, and four
+model calls by default. The model limit includes calls that review tool results.
+The graph stops when a problem is ready, it needs student input, a check fails,
+or it reaches a limit. It does not retry tool calls automatically. If it saves a
+correct answer and then fails to make a new problem, the correct answer stays saved.
+Other Python callers can use `submit_answer(answer, continue_practice=True)`
+to get the same automatic next problem.
+
+The tutor writes JSON logs with the step, action, safe tool arguments, outcome,
+and stop reason. For example, it logs the whole-number difficulty and the
+verification status. Student input, reference answers, problem IDs, and model
+text stay out of these logs.
+
+The terminal saves progress in `.private/student_progress.json` for one local
+student. The file stores answer counts, a count of finished problems, the current
+difficulty, and the current streak. It stores no names, answers, or problem IDs.
+The tutor keeps the active problem and its private answer in memory. The active
+problem expires when the session ends. Use one terminal session at a time.
+
+- Start at `easy`.
+- Two correct answers in a row raise the level by one. Two wrong answers in a
+  row lower it by one. The streak resets after either pair, even at a limit.
+- When the result changes from correct to wrong or from wrong to correct, a new
+  streak starts. An invalid answer format leaves progress unchanged.
+- A correct answer finishes one problem. A wrong number counts as an attempt.
+- Levels stay between `easy` and `hard`. A new level applies to the next
+  whole-number problem. The fraction tool has one level. Fraction answers still
+  count toward progress and the streak.
+
 ## Project calendar
 
 Start: **2 November 2026**. Final deadline: **22 December 2026, 23:59 (Asia/Oral, UTC+05:00)**.

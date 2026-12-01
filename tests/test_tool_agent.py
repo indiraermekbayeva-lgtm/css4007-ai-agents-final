@@ -23,8 +23,10 @@ def response(*calls):
 def tutor_and_model(monkeypatch):
     monkeypatch.setattr(agent, "_problem_store", ProblemStore())
     model = Mock()
-    model.bind_tools.return_value = model
-    return MathTutor(model), model
+    model.base_model = Mock()
+    model.base_model.bind_tools.return_value = model
+    model.base_model.invoke.return_value = AIMessage(content="")
+    return MathTutor(model.base_model), model
 
 
 @pytest.mark.parametrize(
@@ -36,7 +38,7 @@ def tutor_and_model(monkeypatch):
 )
 def test_two_turn_workflow(tutor_and_model, request_text, tool_name, arguments, topic):
     tutor, model = tutor_and_model
-    assert {tool.name for tool in model.bind_tools.call_args.args[0]} == {
+    assert {tool.name for tool in model.base_model.bind_tools.call_args.args[0]} == {
         "create_math_problem", "create_fraction_problem", "verify_math_answer",
     }
     model.invoke.return_value = response(tool_call(tool_name, **arguments))
@@ -161,8 +163,11 @@ def test_repeated_tool_failures_stop_and_log_safely(tutor_and_model, monkeypatch
         assert tutor.submit_answer("12345678") == "The math tool failed. Try again."
     assert verify.call_count == 2
     assert model.invoke.call_count == 3
-    assert caplog.text.count("tool=verify_math_answer stop=tool_failure") == 2
-    assert "arguments=validated" in caplog.text
+    events = [json.loads(record.message) for record in caplog.records]
+    assert sum(event["event"] == "tool_failed" and event["tool"] == "verify_math_answer"
+               for event in events) == 2
+    assert any(event["event"] == "tool_started" and event.get("context_matched")
+               for event in events)
     assert "private-token" not in caplog.text
     assert "private-reference" not in caplog.text
     assert "12345678" not in caplog.text
@@ -175,5 +180,5 @@ def test_model_failure_stops_without_tool_execution(tutor_and_model, monkeypatch
     model.invoke.side_effect = TimeoutError("private-token")
     assert tutor.request_problem("Addition please") == "The math tutor is unavailable. Try again."
     add.assert_not_called()
-    assert "stop=model_failure" in caplog.text
+    assert '"reason": "model_failure"' in caplog.text
     assert "private-token" not in caplog.text
