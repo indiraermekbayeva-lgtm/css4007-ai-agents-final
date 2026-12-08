@@ -28,7 +28,7 @@ The diagnostic recommends a level; students may choose any level. The professor 
 All shared instructions are below. The three level documents contain detailed technical requirements; A.md also contains the A-level guardrail and research paper requirements. Templates and report files are working forms to complete.
 
 
-## Advanced AI Math Tutor — Week 14
+## Advanced AI Math Tutor — Week 15
 
 Use Python 3.12. Install the packages with `python -m pip install -r requirements.txt`.
 Set `OPENAI_API_KEY` in your local `.env` for a live session. Start the tutor with
@@ -48,22 +48,28 @@ for whole numbers. After a tool runs, the model can see its public result and
 choose whether to show a short tutor tip. Python keeps the original problem or
 verification message if the model fails or tries to change it.
 
-Each request or answer runs for at most five steps, two tool calls, and four
-model calls by default. The model limit includes calls that review tool results.
-The graph stops when a problem is ready, it needs student input, a check fails,
-or it reaches a limit. It does not retry tool calls automatically. If it saves a
-correct answer and then fails to make a new problem, the correct answer stays saved.
-Other Python callers can use `submit_answer(answer, continue_practice=True)`
-to get the same automatic next problem.
+Each turn allows five graph steps, two tool calls, four model calls, and one
+retry by default. Set `max_steps`, `max_tool_calls`, `max_model_calls`, and
+`max_retries` on `MathTutor` to change these limits. Only the read-only answer
+check can retry after a tool error. Each try counts as a tool call. If the model
+fails, the tutor stops or skips the optional tip.
 
-The tutor writes JSON logs with the step, action, safe tool arguments, outcome,
-and stop reason. For example, it logs the whole-number difficulty and the
-verification status. Student input, reference answers, problem IDs, and model
-text stay out of these logs.
+Python checks each new question against the saved answer. It also checks the
+math when the student submits an answer. After saving progress, it reads it
+back. If a next problem fails, the tutor keeps any confirmed progress.
+`MathTutor.last_outcome` and the stop log use `completed`,
+`partially_completed`, `failed`, or `unverified`. The terminal labels free-text
+math explanations as unverified.
 
-The terminal saves progress in `.private/student_progress.json` for one local
-student. The file stores answer counts, a count of finished problems, the current
-difficulty, and the current streak. It stores no names, answers, or problem IDs.
+The tutor writes JSON logs with a run ID, goal, selected action, safe tool
+arguments, results, state changes, errors, and stop reason. Student input,
+reference answers, problem IDs, model text, and credentials stay out of the logs.
+
+The terminal tells the student that submitting an answer records a valid
+attempt. This is a local practice update, so no second confirmation is needed.
+The model has no tool to save progress or pick a file path. Python writes to
+`.private/student_progress.json` for one local student. The file stores answer
+counts, finished problems, difficulty, and streak.
 The tutor keeps the active problem and its private answer in memory. The active
 problem expires when the session ends. Use one terminal session at a time.
 

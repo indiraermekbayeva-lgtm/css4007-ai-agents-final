@@ -70,6 +70,7 @@ class ProgressStore:
                 json.dump(progress.model_dump(), temporary, indent=2)
                 temporary.write("\n")
             os.replace(temporary_path, self._path)
+            temporary_path = None
         finally:
             if temporary_path is not None:
                 temporary_path.unlink(missing_ok=True)

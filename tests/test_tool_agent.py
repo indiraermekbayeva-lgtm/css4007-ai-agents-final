@@ -148,6 +148,7 @@ def test_missing_and_malformed_tool_calls(tutor_and_model):
 
 def test_repeated_tool_failures_stop_and_log_safely(tutor_and_model, monkeypatch, caplog):
     tutor, model = tutor_and_model
+    tutor = MathTutor(model.base_model, max_tool_calls=5, max_retries=1)
     caplog.set_level(logging.INFO, logger="src.tool_agent")
     model.invoke.return_value = response(tool_call("create_math_problem"))
     tutor.request_problem("Addition please")
@@ -159,15 +160,21 @@ def test_repeated_tool_failures_stop_and_log_safely(tutor_and_model, monkeypatch
         return response(tool_call("verify_math_answer", problem_id=problem["problem_id"], student_answer="12345678"))
 
     model.invoke.side_effect = select_verification
-    for _ in range(2):
-        assert tutor.submit_answer("12345678") == "The math tool failed. Try again."
+    assert tutor.submit_answer("12345678") == "The math tool failed. Try again."
+    assert tutor.last_outcome == "failed"
+    assert tutor.has_active_problem
     assert verify.call_count == 2
-    assert model.invoke.call_count == 3
+    assert model.invoke.call_count == 2
     events = [json.loads(record.message) for record in caplog.records]
     assert sum(event["event"] == "tool_failed" and event["tool"] == "verify_math_answer"
                for event in events) == 2
     assert any(event["event"] == "tool_started" and event.get("context_matched")
                for event in events)
+    stop = events[-1]
+    assert stop["tool_calls"] == 2
+    assert stop["retries"] == 1
+    assert any(event["event"] == "retry_stopped" and event["reason"] == "retry_limit"
+               and event["run_id"] == stop["run_id"] for event in events)
     assert "private-token" not in caplog.text
     assert "private-reference" not in caplog.text
     assert "12345678" not in caplog.text

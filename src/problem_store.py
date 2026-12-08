@@ -46,6 +46,18 @@ class ProblemStore:
         self._problems[record.problem_id] = record
         return record.public_view()
 
+    def contains(self, problem_id: str) -> bool:
+        return problem_id in self._problems
+
+    def matches(self, problem: dict, expected_answer: str) -> bool:
+        # Сверяем публичную задачу и её ответ с сохранённой записью
+        record = self._problems.get(problem["problem_id"])
+        return (
+            record is not None
+            and record.public_view() == problem
+            and check_answer(expected_answer, record.correct_answer)["is_correct"]
+        )
+
     def verify(self, problem_id: str, student_answer: str) -> dict:
         record = self._problems.get(problem_id)
         if record is None:
