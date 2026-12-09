@@ -28,14 +28,38 @@ The diagnostic recommends a level; students may choose any level. The professor 
 All shared instructions are below. The three level documents contain detailed technical requirements; A.md also contains the A-level guardrail and research paper requirements. Templates and report files are working forms to complete.
 
 
-## Advanced AI Math Tutor — Week 15
+## Advanced AI Math Tutor
 
 Use Python 3.12. Install the packages with `python -m pip install -r requirements.txt`.
 Set `OPENAI_API_KEY` in your local `.env` for a live session. Start the tutor with
-`python -m src.tool_agent`. Ask for whole numbers or fractions. To ask for a
+`python -m src.tool_agent`. Ask for a supported topic. To ask for a
 math explanation during practice, enter `/ask What is a common denominator?`.
 Enter `/progress` to see your saved counts and difficulty or `/quit` to stop.
 Run the offline tests with `python -m pytest -q`.
+
+### Topics and study materials
+
+| Grade | Topics |
+| --- | --- |
+| 5 | Whole numbers, fractions, decimals, percentages |
+| 6 | Ratios and proportions, rational numbers, linear equations |
+
+The lesson files in `data/` give short explanations, rules, original worked
+examples, and common mistakes. The grade shows where the lesson is filed.
+Students can study topics from either grade.
+
+- Enter `Decimals` to practice at your current level.
+- Enter `Give me a hard linear equations problem` to choose a level for that
+  practice session. Choose `easy`, `medium`, or `hard`. A new answer streak
+  starts from that level. Your past answer counts stay in the progress file.
+- Enter `Explain percentages.` or `/learn percentages` to read a local lesson. The tutor
+  keeps your current problem. The lesson text is displayed without sending it
+  back to the model.
+- Enter `/ask What is the area of a circle?` for an explanation outside the
+  listed topics. The tutor marks it as unverified. Automatic grading requires
+  a supported topic named in a short practice request.
+- When you submit an answer, enter just the number, such as `-3`, `0.75`, or
+  `3/4`. For equations, enter the value of `x`.
 
 LangGraph keeps the goal, public problem, progress, and limits in typed state.
 It checks the input and plans the first action. The model selects a tool.
@@ -44,8 +68,8 @@ answer, Python saves progress and chooses the next action. A wrong answer keeps
 the same problem. A correct answer in terminal practice opens a new problem on
 the same topic in the same turn. The model sees the check result and the new
 difficulty before it selects the next tool. Python uses the saved difficulty
-for whole numbers. After a tool runs, the model can see its public result and
-choose whether to show a short tutor tip. Python keeps the original problem or
+when the student does not ask for a level. After a practice tool runs, the
+model can see its public result and choose whether to show a short tutor tip. Python keeps the original problem or
 verification message if the model fails or tries to change it.
 
 Each turn allows five graph steps, two tool calls, four model calls, and one
@@ -79,9 +103,8 @@ problem expires when the session ends. Use one terminal session at a time.
 - When the result changes from correct to wrong or from wrong to correct, a new
   streak starts. An invalid answer format leaves progress unchanged.
 - A correct answer finishes one problem. A wrong number counts as an attempt.
-- Levels stay between `easy` and `hard`. A new level applies to the next
-  whole-number problem. The fraction tool has one level. Fraction answers still
-  count toward progress and the streak.
+- Levels stay between `easy` and `hard`. The current level applies to all seven
+  topics. Answers from all topics count toward the same progress and streak.
 
 ## Project calendar
 

@@ -39,7 +39,7 @@ def tutor_and_model(monkeypatch):
 def test_two_turn_workflow(tutor_and_model, request_text, tool_name, arguments, topic):
     tutor, model = tutor_and_model
     assert {tool.name for tool in model.base_model.bind_tools.call_args.args[0]} == {
-        "create_math_problem", "create_fraction_problem", "verify_math_answer",
+        "create_math_problem", "create_fraction_problem", "verify_math_answer", "get_learning_material",
     }
     model.invoke.return_value = response(tool_call(tool_name, **arguments))
     question = tutor.request_problem(request_text)

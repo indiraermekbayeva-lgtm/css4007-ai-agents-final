@@ -1,0 +1,58 @@
+{
+  "ratios_and_proportions": {
+    "explanation": "A ratio compares two amounts in a set order. We can write it as a:b or a/b when b is not zero. A proportion says that two ratios are equal.",
+    "rules": [
+      "Keep the amounts in the same order. Use the same units when comparing measures of the same kind.",
+      "Multiply or divide both parts by the same nonzero number to make an equivalent ratio.",
+      "In a proportion a/b = c/d, the cross products are equal: a × d = b × c. This also works in reverse when b and d are not zero."
+    ],
+    "worked_examples": [
+      "There are 8 blue beads and 12 green beads. The ratio of blue to green is 8:12. Divide both numbers by 4 to get 2:3.",
+      "Find x in 3/8 = x/40. Multiply 8 by 5 to get 40. Multiply 3 by 5 to get x = 15.",
+      "Find x in 7/12 = x/30. The cross products give 7 × 30 = 12 × x, so 210 = 12 × x. Divide by 12 to get x = 17.5. Check: 12 × 17.5 = 210."
+    ],
+    "common_mistakes": [
+      "Do not reverse one ratio when you compare two ratios.",
+      "Do not add the same number to both parts to make an equivalent ratio.",
+      "Multiply across the fractions when you find cross products."
+    ]
+  },
+  "rational_numbers": {
+    "explanation": "A rational number can be written as a fraction of two integers with a nonzero denominator. It can be positive, negative, or zero. Its absolute value is its distance from zero.",
+    "rules": [
+      "A positive number is to the right of zero on a number line. A negative number is to the left. Absolute value is never negative.",
+      "To add numbers with the same sign, add their absolute values and keep the sign. With different signs, subtract the smaller absolute value from the larger and keep the sign of the number with the larger absolute value. Equal opposite numbers sum to zero.",
+      "To subtract a number, add its opposite. Use a common denominator to add or subtract fractions.",
+      "For multiplication and division of nonzero numbers, the same signs give a positive result and different signs give a negative result. Multiplying by zero gives zero. Do not divide by zero."
+    ],
+    "worked_examples": [
+      "Find the absolute value of -7. It is 7 because -7 is 7 units from zero. The absolute value of 7 is also 7.",
+      "Find -5/6 + 1/3. Write 1/3 as 2/6. Then -5/6 + 2/6 = -3/6 = -1/2.",
+      "Find [(-3) × (-4) - (-6)] ÷ (-3). The product is 12. Subtracting -6 gives 12 + 6 = 18. Then 18 ÷ (-3) = -6."
+    ],
+    "common_mistakes": [
+      "Do not give a negative absolute value.",
+      "Subtracting a negative number means adding a positive number.",
+      "Use the addition rules for addition and the multiplication sign rules for multiplication."
+    ]
+  },
+  "linear_equations": {
+    "explanation": "An equation says that two expressions are equal. A linear equation with one unknown can be written in the form ax + b = 0, where a and b are numbers and a is not zero. A solution makes both sides equal.",
+    "rules": [
+      "Equivalent equations have the same solutions. Add or subtract the same number on both sides. You can also multiply or divide both sides by the same nonzero number.",
+      "To remove brackets, multiply every term inside by the factor outside. Keep track of the signs.",
+      "Collect like terms. Use the same operation on both sides to leave the unknown by itself.",
+      "Check by putting the solution into the original equation."
+    ],
+    "worked_examples": [
+      "Solve x + 9 = 23. Subtract 9 from both sides to get x = 14. Check: 14 + 9 = 23.",
+      "Solve 3x - 7 = 14. Add 7 to both sides to get 3x = 21. Divide by 3 to get x = 7. Check: 3 × 7 - 7 = 14.",
+      "Solve 4(x - 2) + 3 = 2x + 9. Open the brackets and combine terms: 4x - 5 = 2x + 9. Subtract 2x and add 5 on both sides to get 2x = 14. So x = 7. Check: 4(7 - 2) + 3 = 23 and 2 × 7 + 9 = 23."
+    ],
+    "common_mistakes": [
+      "Do not change only one side of the equation.",
+      "In 4(x - 2), multiply both x and -2 by 4.",
+      "Check the solution in the original equation."
+    ]
+  }
+}

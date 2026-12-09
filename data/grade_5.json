@@ -1,0 +1,76 @@
+{
+  "whole_numbers": {
+    "explanation": "Whole numbers are 0, 1, 2, 3, and so on. Add to find a total. Subtract to find a difference. Multiply to find the total in equal groups. Divide to share equally or count equal groups.",
+    "rules": [
+      "Line up ones, tens, and hundreds when you add or subtract. Regroup when needed.",
+      "Multiplication and division undo each other. Do not divide by zero.",
+      "Work inside brackets first. Next, multiply and divide from left to right. Then add and subtract from left to right."
+    ],
+    "worked_examples": [
+      "Add 46 + 27. The ones give 6 + 7 = 13. Keep 3 ones and carry 1 ten. The tens give 4 + 2 + 1 = 7. The answer is 73.",
+      "A shop gets 6 boxes with 14 pens in each box. It sells 29 pens. It starts with 6 × 14 = 84 pens and has 84 - 29 = 55 left.",
+      "Find 54 ÷ (4 + 5) × 3 - 7 + 2. First, 4 + 5 = 9. Then 54 ÷ 9 = 6 and 6 × 3 = 18. Next, 18 - 7 = 11 and 11 + 2 = 13."
+    ],
+    "common_mistakes": [
+      "Do not forget a carried ten or regroup from the wrong place.",
+      "Do not always multiply before dividing. Both operations have the same priority.",
+      "Do not add or subtract before finishing multiplication and division outside brackets."
+    ]
+  },
+  "fractions": {
+    "explanation": "A fraction can show parts of a whole. The denominator tells how many equal parts make one whole. The numerator tells how many of those parts we have. The denominator cannot be zero.",
+    "rules": [
+      "Multiply or divide the numerator and denominator by the same nonzero whole number to make an equivalent fraction. Divide by a common factor to simplify.",
+      "To add or subtract, first write the fractions with a common denominator. Add or subtract the numerators and keep that denominator.",
+      "To multiply, multiply the numerators and multiply the denominators. Simplify the result.",
+      "To divide, turn the second fraction upside down and multiply. The second fraction cannot be zero."
+    ],
+    "worked_examples": [
+      "Simplify 12/18. Divide the numerator and denominator by 6. The result is 2/3. Both fractions have the same value.",
+      "Find 5/6 + 1/4 - 1/3. Use denominator 12. The expression becomes 10/12 + 3/12 - 4/12 = 9/12 = 3/4.",
+      "Find (3/4 × 2/5) ÷ 9/10. The product in brackets is 6/20 = 3/10. To divide by 9/10, multiply by 10/9. The result is 30/90 = 1/3."
+    ],
+    "common_mistakes": [
+      "Do not change only the numerator or only the denominator when making an equivalent fraction.",
+      "Do not add or subtract the denominators.",
+      "When dividing, turn only the second fraction upside down."
+    ]
+  },
+  "decimals": {
+    "explanation": "A decimal point separates the whole part from the parts of one. The first three places after the point are tenths, hundredths, and thousandths.",
+    "rules": [
+      "Compare digits in the same place, from left to right. You can add zeros at the end of the decimal part without changing its value.",
+      "Line up the decimal points before adding or subtracting.",
+      "To multiply, first multiply as whole numbers. Put as many decimal places in the product as the two factors have in total.",
+      "To divide by a decimal, multiply both numbers by the same power of 10 to make the divisor a whole number. Then divide.",
+      "To round, look at the digit just to the right of the place you want. Keep the chosen digit if the next digit is below 5. Round up if the next digit is 5 or more."
+    ],
+    "worked_examples": [
+      "Compare 2.407 and 2.46. Write 2.46 as 2.460. The tenths match, but 0 hundredths is less than 6 hundredths, so 2.407 < 2.46. To the nearest tenth, 2.46 rounds to 2.5.",
+      "Find 5.2 + 0.38 - 1.75. Write 5.2 as 5.20. Add to get 5.58. Then 5.58 - 1.75 = 3.83.",
+      "Find (1.25 × 0.48) ÷ 0.15. First, 125 × 48 = 6000. Use four decimal places to get 0.6000. Then 0.60 ÷ 0.15 = 60 ÷ 15 = 4."
+    ],
+    "common_mistakes": [
+      "Do not compare decimals by counting their digits.",
+      "Do not line up the last digits when you add or subtract. Line up the decimal points.",
+      "When making the divisor a whole number, change both numbers by the same factor."
+    ]
+  },
+  "percentages": {
+    "explanation": "Percent means out of 100. The sign % means percent. In a percent problem, the original amount is 100%.",
+    "rules": [
+      "Write p% as p/100. For example, 25% = 25/100 = 0.25.",
+      "To find p% of an amount, multiply the amount by p/100.",
+      "To find the original amount from a known part, divide the part by p/100. This works when p is greater than zero."
+    ],
+    "worked_examples": [
+      "Find 10% of 70. Write 10% as 0.10. Then 70 × 0.10 = 7.",
+      "Find 18% of 150. Write 18% as 0.18. Then 150 × 0.18 = 27.",
+      "A tank has 42 liters of water. This is 35% of what it can hold. Divide 42 by 0.35 to get 120 liters. Check: 120 × 0.35 = 42."
+    ],
+    "common_mistakes": [
+      "Do not use 18 in place of 0.18 when finding 18% of a number.",
+      "When the known part is 35% of the whole, divide by 0.35 to find the whole."
+    ]
+  }
+}

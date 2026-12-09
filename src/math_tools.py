@@ -3,6 +3,9 @@ from fractions import Fraction
 import random
 import re
 
+from src.student_progress import DIFFICULTIES
+from src.topics import Topic
+
 
 _EXPONENT = re.compile(r"[eE]([+-]?[\d_]+)\s*$")
 
@@ -63,27 +66,85 @@ def check_answer(student_answer, correct_answer):
 
 
 # Создаём задачу на сложение дробей
-def generate_fraction_problem():
-    # Выбираем знаменатели
-    denominator1 = random.randint(2, 8)
-    denominator2 = random.randint(2, 8)
+def generate_fraction_problem(difficulty="easy"):
+    level = _difficulty_index(difficulty)
+    low, high = ((2, 8), (7, 15), (16, 30))[level]
+    denominator1 = random.randint(low, high)
+    denominator2 = random.randint(low, high)
+    left = Fraction(random.randint(1, denominator1 - 1), denominator1)
+    right = Fraction(random.randint(1, denominator2 - 1), denominator2)
+    return _problem(f"{left} + {right} = ?", left + right, "fractions", difficulty)
 
-    # Числитель всегда меньше знаменателя
-    numerator1 = random.randint(1, denominator1 - 1)
-    numerator2 = random.randint(1, denominator2 - 1)
 
-    # Создаём дроби
-    fraction1 = Fraction(numerator1, denominator1)
-    fraction2 = Fraction(numerator2, denominator2)
+def _difficulty_index(difficulty):
+    if difficulty not in DIFFICULTIES:
+        raise ValueError("Invalid difficulty level.")
+    return DIFFICULTIES.index(difficulty)
 
-    # Вычисляем правильный ответ
-    correct_answer = fraction1 + fraction2
 
+def _problem(question, answer, topic, difficulty):
     return {
-        "question": f"{fraction1} + {fraction2} = ?",
-        "correct_answer": str(correct_answer),
-        "topic": "fractions"
+        "question": question, "correct_answer": str(answer),
+        "topic": topic, "difficulty": difficulty,
     }
+
+
+def generate_topic_problem(topic: Topic, difficulty: str) -> dict:
+    # Увеличиваем размер чисел или число знаков с ростом сложности
+    level = _difficulty_index(difficulty)
+    low, high = ((2, 8), (9, 20), (21, 50))[level]
+    a, b = random.randint(low, high), random.randint(low, high)
+    if topic == "decimals":
+        scale = 10 ** (level + 1)
+        left, right = (f"{n // scale}.{n % scale:0{level + 1}d}" for n in (a, b))
+        question, answer = f"{left} + {right} = ?", Fraction(a + b, scale)
+    elif topic == "percentages":
+        percent = (random.choice((10, 25, 50)), random.randint(11, 40), random.randint(41, 99))[level]
+        base = 100 * a if level == 0 else a * b
+        question, answer = f"{percent}% of {base} = ?", Fraction(percent * base, 100)
+    elif topic == "ratios_and_proportions":
+        factor = random.randint(2, 4 + 3 * level)
+        question, answer = f"{a}/{b} = ?/{b * factor}", a * factor
+    elif topic == "rational_numbers":
+        left, right = Fraction(-a, b + 1), Fraction(b, a + 1)
+        question, answer = f"{left} + {right} = ?", left + right
+    elif topic == "linear_equations":
+        x = -b if level == 2 else b
+        offset = random.randint(low, high) if level else 0
+        question, answer = f"Solve for x: {a}x + {offset} = {a * x + offset}", x
+    else:
+        raise ValueError("Invalid math topic.")
+    return _problem(question, answer, topic, difficulty)
+
+
+# Сверяем результат по формату задачи без выполнения входного текста
+_POSITIVE = r"[1-9][0-9]{0,8}"
+_WHOLE = r"(?:0|[1-9][0-9]{0,8})"
+_FRACTION = rf"{_POSITIVE}/{_POSITIVE}"
+_DECIMAL = rf"{_WHOLE}\.[0-9]{{1,3}}"
+_FORMS = {
+    "whole_numbers": rf"({_POSITIVE}) \+ ({_POSITIVE}) = \?",
+    "fractions": rf"({_FRACTION}) \+ ({_FRACTION}) = \?",
+    "decimals": rf"({_DECIMAL}) \+ ({_DECIMAL}) = \?",
+    "rational_numbers": rf"(-?{_POSITIVE}(?:/{_POSITIVE})?) \+ (-?{_POSITIVE}(?:/{_POSITIVE})?) = \?",
+    "percentages": rf"({_POSITIVE})% of ({_POSITIVE}) = \?",
+    "ratios_and_proportions": rf"({_POSITIVE})/({_POSITIVE}) = \?/({_POSITIVE})",
+    "linear_equations": rf"Solve for x: ({_POSITIVE})x \+ ({_WHOLE}) = (-?{_WHOLE})",
+}
+
+
+def question_answer(question: str, topic: Topic) -> str:
+    match = re.fullmatch(_FORMS[topic], question)
+    if match is None:
+        raise ValueError("Invalid math question.")
+    a, b, *rest = map(Fraction, match.groups())
+    if topic == "percentages":
+        return str(a * b / 100)
+    if topic == "ratios_and_proportions":
+        return str(a * rest[0] / b)
+    if topic == "linear_equations":
+        return str((rest[0] - b) / a)
+    return str(a + b)
 
 
 # Проверяем инструмент на разных ответах ученика
