@@ -19,7 +19,7 @@ from src.agent import (
     verify_math_answer,
 )
 from src.learning_materials import LearningMaterial, get_learning_material
-from src.math_tools import check_answer, question_answer
+from src.math_tools import check_answer, problem_hints, question_answer
 from src.student_progress import Difficulty, ProgressStore, StudentProgress
 from src.topics import TOPIC_GRADES, Topic, learning_request, practice_request
 
@@ -161,6 +161,7 @@ class MathTutor:
         self._model = model
         self._tool_model = model.bind_tools(list(APPROVED_TOOLS.values()))
         self._active_problem = None
+        self._revealed_hints: tuple[str, ...] = ()
         self._starting_difficulty: Difficulty | None = None
         self._progress_store = ProgressStore(progress_path)
         self._max_steps = max_steps
@@ -216,6 +217,25 @@ class MathTutor:
     @property
     def has_active_problem(self) -> bool:
         return self._active_problem is not None
+
+    @property
+    def active_question(self) -> str | None:
+        return self._active_problem["question"] if self._active_problem else None
+
+    @property
+    def active_difficulty(self) -> Difficulty | None:
+        return self._active_problem["difficulty"] if self._active_problem else None
+
+    @property
+    def revealed_hints(self) -> tuple[str, ...]:
+        return self._revealed_hints
+
+    def reveal_hint(self) -> None:
+        # Открываем следующую подсказку без запуска графа
+        if self._active_problem is None or len(self._revealed_hints) >= 2:
+            return
+        hints = problem_hints(self._active_problem["question"], self._active_problem["topic"])
+        self._revealed_hints = hints[:len(self._revealed_hints) + 1]
 
     def request_problem(self, request: str) -> str:
         return self._run_workflow("request_problem", request)
@@ -273,6 +293,8 @@ class MathTutor:
                 result = self._workflow.invoke(
                     initial_state, config={"recursion_limit": self._max_steps + 2},
                 )
+            if result["active_problem"] != self._active_problem:
+                self._revealed_hints = ()
             self._active_problem = result["active_problem"]
             self._starting_difficulty = result["starting_difficulty"]
             reason = result["stop_reason"]
@@ -641,22 +663,28 @@ class MathTutor:
         return result, None, attempts
 
 
-# Запускаем практику в терминале
-def main():
+def create_local_tutor() -> MathTutor | None:
     from langchain_openai import ChatOpenAI
 
+    # Читаем настройки API только на сервере
     load_dotenv()
     if not os.getenv("OPENAI_API_KEY"):
-        print("Error: API key is not configured.")
-        return
-
-    logging.basicConfig(level=logging.INFO, format="%(message)s")
-    tutor = MathTutor(ChatOpenAI(
+        return None
+    return MathTutor(ChatOpenAI(
         model=os.getenv("OPENAI_MODEL", "gpt-6-luna"),
         max_retries=0,
         timeout=30,
         max_tokens=300,
     ), progress_path=PROGRESS_PATH)
+
+
+# Запускаем практику в терминале
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
+    tutor = create_local_tutor()
+    if tutor is None:
+        print("Error: API key is not configured.")
+        return
     try:
         while True:
             prompt = (

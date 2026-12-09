@@ -30,12 +30,37 @@ All shared instructions are below. The three level documents contain detailed te
 
 ## Advanced AI Math Tutor
 
-Use Python 3.12. Install the packages with `python -m pip install -r requirements.txt`.
-Set `OPENAI_API_KEY` in your local `.env` for a live session. Start the tutor with
-`python -m src.tool_agent`. Ask for a supported topic. To ask for a
-math explanation during practice, enter `/ask What is a common denominator?`.
+Use Python 3.12. From the project folder, run:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open `http://127.0.0.1:8501`. Choose a card on **Home** or use the sidebar.
+Read a local lesson in **Learn Theory** and select **Start Practice** to use
+its topic. The grade picker puts one grade first. Topics from both grades stay
+available. **Ask AI** shows your chat for this session and keeps your current
+practice problem. **My Progress** shows your saved results and answer accuracy.
+
+**Ask AI** shows simple fractions and equations as math. It supports common
+LaTeX commands such as `\frac` and `\sqrt` with braces. Use `$...$` for inline
+math and `$$...$$` for display math. Dollar amounts stay as text. The app
+shows unsupported commands and some invalid formulas as text. It does not
+support advanced LaTeX or `aligned` blocks.
+
+Copy `.env.example` to `.env` if you need a local settings file. Set
+`OPENAI_API_KEY` in that file for **Practice** and **Ask AI**. The key stays
+on the server. **Learn Theory** and **My Progress** work without a key.
+The web app and the terminal use the same local progress file. Use one
+terminal or browser session at a time.
+
+The terminal is still available with `python -m src.tool_agent`.
 Enter `/progress` to see your saved counts and difficulty or `/quit` to stop.
-Run the offline tests with `python -m pytest -q`.
+Run the offline tests, including the Streamlit AppTest suite, with
+`python -m pytest -q`.
 
 ### Topics and study materials
 
@@ -58,8 +83,14 @@ Students can study topics from either grade.
 - Enter `/ask What is the area of a circle?` for an explanation outside the
   listed topics. The tutor marks it as unverified. Automatic grading requires
   a supported topic named in a short practice request.
-- When you submit an answer, enter just the number, such as `-3`, `0.75`, or
-  `3/4`. For equations, enter the value of `x`.
+- In **Practice**, choose **Get a hint** for up to two hints for the current
+  problem. A hint gives a next step. It does not count as an answer or change
+  your level. Hints stay visible if you try again and reset for a new problem.
+- Enter a number as an integer (`-3`), decimal (`0.75`), fraction (`3/4`), or
+  mixed number (`1 2/3`, `-1 2/3`, or `-1(2/3)`). The minus sign applies to
+  the whole mixed number, so `-1 2/3` equals `-5/3`. Use a proper fraction
+  for the fractional part, and never use zero as a denominator. For equations,
+  enter just the value of `x`.
 
 LangGraph keeps the goal, public problem, progress, and limits in typed state.
 It checks the input and plans the first action. The model selects a tool.

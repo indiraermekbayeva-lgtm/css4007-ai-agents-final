@@ -11,11 +11,14 @@
 - The local JSON knowledge base has 21 original worked examples.
 - After the lesson and practice changes, all 138 Python tests passed offline.
 - I ran two more demos with the real OpenAI API.
+- I added a web app with Streamlit. I added math formatting, hints, and
+  mixed-number answers.
 
 ## Important Commits
 
 - `Implement Week 15 reliability and guardrails`
 - `Expand Math Tutor knowledge base and adaptive practice`
+- `Add Streamlit interface and guided math practice`
 
 ## Current Functionality
 
@@ -43,9 +46,36 @@ This local practice update does not need a second approval.
 - The tutor uses a local lesson for a topic in the knowledge base. For a topic
   outside the base, it can give a model explanation marked as `unverified`.
 
-I used the supplied textbook contents and indexes as curriculum references.
-The explanations and examples are original. The source list records the
-references supplied for this project. [Curriculum references](../data/SOURCES.md)
+The project used the supplied curriculum references to choose the topics.
+We did not check the textbook contents or page numbers ourselves. The
+explanations and examples are original. [Curriculum references](../data/SOURCES.md)
+
+### Streamlit Web App
+
+- **Home** links to **Learn Theory**, **Practice**, **Ask AI**, and
+  **My Progress**.
+- **Learn Theory** shows local lessons. **Practice** gives problems and checks
+  answers. **Ask AI** keeps the chat in the current session. **My Progress**
+  shows saved results and answer accuracy.
+- The app uses LaTeX for simple math, such as fractions and equations.
+- Each supported problem has up to two hints. The first hint helps the student
+  start. The second gives the next step. The hints do not give the answer or
+  need extra API calls.
+- The current problem and its hints stay when the student changes sections.
+  A new problem clears the old hints.
+- The tutor checks mixed numbers with exact fractions. For example,
+  `1 2/3` equals `5/3`, and `-1(2/3)` equals `-5/3`.
+
+### Manual Browser Checks
+
+The manual browser checks covered fractions, linear equations, hints, answer
+checking, and guardrail behavior. This list shows what was checked.
+It does not give a result for each check or cover every topic.
+
+### Latest Automated Tests
+
+All 192 Python tests and all 10 tests run by `npm test` passed. The Python
+tests include offline tests for the Streamlit app.
 
 ### Offline Guardrail Tests
 
@@ -109,6 +139,9 @@ The model sometimes gave its own explanation for a topic with a local lesson.
 After the student chose `easy`, past progress could move the next task to
 `hard` too soon.
 
+The chat could read dollar amounts as math. It could also show bad math
+syntax, such as `x^2^3`, as a formula.
+
 ## Solutions
 
 - Python checks a tool result before it shows it or sends it to the model.
@@ -119,6 +152,9 @@ After the student chose `easy`, past progress could move the next task to
 - If the model skips a local lesson for a known topic, Python loads it.
 - The chosen level starts a new practice streak. The tutor then changes the
   level in small steps based on the new answers.
+- The chat keeps dollar amounts and some invalid formulas as plain text.
+  LaTeX support is limited. It covers simple math and common commands.
+  It does not support advanced commands or `aligned` blocks.
 - Logs show the goal, actions, tool names, safe arguments, results, state
   changes, errors, and stop reason. They do not show student answers or API keys.
 

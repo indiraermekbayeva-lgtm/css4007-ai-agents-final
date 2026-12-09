@@ -67,13 +67,25 @@ class LearningMaterial(LessonContent):
         return "\n".join(lines)
 
 
+def _read_lessons(grade: Grade) -> dict:
+    # Читаем только заранее заданный файл класса
+    with _GRADE_FILES[grade].open(encoding="utf-8") as source:
+        lessons = json.load(source)
+    if not isinstance(lessons, dict):
+        raise ValueError("Invalid lesson file.")
+    return lessons
+
+
+def available_topics() -> list[Topic]:
+    # Сверяем темы реестра с содержимым локальных файлов
+    lessons = {grade: _read_lessons(grade) for grade in _GRADE_FILES}
+    return [topic for topic, grade in TOPIC_GRADES.items() if topic in lessons[grade]]
+
+
 @tool(args_schema=LearningMaterialInput)
 def get_learning_material(topic: Topic, grade: int | None = None) -> dict:
     """Get a local lesson for a supported topic. Grade is the lesson's file index, not the student's grade."""
-    # Выбираем только заранее заданный файл для темы
     request = LearningMaterialInput(topic=topic, grade=grade)
     lesson_grade = TOPIC_GRADES[request.topic]
-    with _GRADE_FILES[lesson_grade].open(encoding="utf-8") as source:
-        lessons = json.load(source)
-    lesson = LessonContent.model_validate(lessons[request.topic])
+    lesson = LessonContent.model_validate(_read_lessons(lesson_grade)[request.topic])
     return {"topic": request.topic, "grade": lesson_grade, **lesson.model_dump()}

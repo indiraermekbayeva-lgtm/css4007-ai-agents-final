@@ -9,6 +9,21 @@ from src.topics import Topic
 
 _EXPONENT = re.compile(r"[eE]([+-]?[\d_]+)\s*$")
 
+_MIXED_NUMBER = re.compile(r"([+-]?)([0-9]+)(?: +([0-9]+/[0-9]+)| ?\(([0-9]+/[0-9]+)\))")
+
+
+def _answer_value(value):
+    # Применяем знак ко всему смешанному числу
+    match = _MIXED_NUMBER.fullmatch(value.strip()) if isinstance(value, str) else None
+    if match is None:
+        return Fraction(value)
+    sign, whole, spaced, bracketed = match.groups()
+    part = Fraction(spaced or bracketed)
+    if not 0 < part < 1:
+        raise ValueError("A mixed number needs a proper fraction.")
+    magnitude = int(whole) + part
+    return -magnitude if sign == "-" else magnitude
+
 
 # Создаём математическую задачу
 def generate_problem(difficulty="easy"):
@@ -43,7 +58,7 @@ def check_answer(student_answer, correct_answer):
             return {"is_correct": False, "message": "Invalid answer format."}
 
         # Преобразуем ответы в числа или дроби
-        student_value = Fraction(student_answer)
+        student_value = _answer_value(student_answer)
         correct_value = Fraction(correct_answer)
 
         # Сравниваем значения
@@ -133,11 +148,15 @@ _FORMS = {
 }
 
 
-def question_answer(question: str, topic: Topic) -> str:
+def _question_parts(question: str, topic: Topic) -> tuple[str, ...]:
     match = re.fullmatch(_FORMS[topic], question)
     if match is None:
         raise ValueError("Invalid math question.")
-    a, b, *rest = map(Fraction, match.groups())
+    return match.groups()
+
+
+def question_answer(question: str, topic: Topic) -> str:
+    a, b, *rest = map(Fraction, _question_parts(question, topic))
     if topic == "percentages":
         return str(a * b / 100)
     if topic == "ratios_and_proportions":
@@ -145,6 +164,49 @@ def question_answer(question: str, topic: Topic) -> str:
     if topic == "linear_equations":
         return str((rest[0] - b) / a)
     return str(a + b)
+
+
+def problem_hints(question: str, topic: Topic) -> tuple[str, str]:
+    # Строим подсказки из условия, не вычисляя и не читая эталонный ответ
+    a, b, *rest = _question_parts(question, topic)
+    if topic == "whole_numbers":
+        return (
+            f"Write {a} above {b}. Line up the ones digits.",
+            "Add from right to left, starting with the ones. Carry to the next column when needed.",
+        )
+    if topic == "fractions":
+        return (
+            f"Find a common multiple of {a.split('/')[1]} and {b.split('/')[1]} for the denominator.",
+            f"Rewrite {a} and {b} with that denominator. Add only the numerators.",
+        )
+    if topic == "decimals":
+        digits = max(len(a.split(".")[1]), len(b.split(".")[1]))
+        return (
+            f"Line up the decimal points in {a} and {b}.",
+            f"Write both numbers with {digits} digits after the point. Add from right to left.",
+        )
+    if topic == "percentages":
+        return (
+            f"Write {a}% as the fraction {a}/100.",
+            f"Multiply {b} by {a}/100. Simplify the result.",
+        )
+    if topic == "ratios_and_proportions":
+        denominator, = rest
+        return (
+            f"Look at how the denominator changes from {b} to {denominator}.",
+            f"Use the same scale on {a}, or start with ? × {b} = {a} × {denominator}.",
+        )
+    if topic == "rational_numbers":
+        return (
+            f"Keep the signs in {a} and {b}. Rewrite both terms with a common denominator.",
+            "Add the signed numerators and keep the common denominator. For different signs, compare their absolute values.",
+        )
+    # Используем только коэффициент и свободный член из уравнения
+    return (
+        f"Subtract {b} from both sides to leave the x term on the left."
+        if b != "0" else f"Find the number multiplying x. Here it is {a}.",
+        f"Divide both sides by {a} to leave x on its own.",
+    )
 
 
 # Проверяем инструмент на разных ответах ученика

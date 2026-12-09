@@ -1,10 +1,8 @@
 # Curriculum references
 
-The textbook tables of contents and indexes supplied for this project were used
-to check curriculum alignment. The page numbers below are the supplied
-references. A range of section starting pages gives the first and last starts
-listed for that chapter. It does not mean that every page in the range was
-reviewed.
+The project used the supplied curriculum references to choose the lesson
+topics. The section names and page numbers below come from those references.
+The project did not check the textbook contents or page numbers independently.
 
 The explanations, rules, worked examples, and notes about mistakes are original
 educational materials for the tutor. No textbook exercises are copied.
