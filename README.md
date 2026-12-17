@@ -99,9 +99,12 @@ answer, Python saves progress and chooses the next action. A wrong answer keeps
 the same problem. A correct answer in terminal practice opens a new problem on
 the same topic in the same turn. The model sees the check result and the new
 difficulty before it selects the next tool. Python uses the saved difficulty
-when the student does not ask for a level. After a practice tool runs, the
-model can see its public result and choose whether to show a short tutor tip. Python keeps the original problem or
-verification message if the model fails or tries to change it.
+when the student does not ask for a level.
+
+When Python finds one clear mistake, it gives a specific tip and skips the
+optional LLM review. Otherwise, the model can review the public tool result
+and decide whether to show a general tip. Python keeps the original problem
+or verification message if the model fails or tries to change it.
 
 Each turn allows five graph steps, two tool calls, four model calls, and one
 retry by default. Set `max_steps`, `max_tool_calls`, `max_model_calls`, and
@@ -136,6 +139,41 @@ problem expires when the session ends. Use one terminal session at a time.
 - A correct answer finishes one problem. A wrong number counts as an attempt.
 - Levels stay between `easy` and `hard`. The current level applies to all seven
   topics. Answers from all topics count toward the same progress and streak.
+
+### Rule-Based Mistake Detection
+
+The CLI and Streamlit **Practice** check 12 mistake patterns in seven topics.
+Python checks the answer first. For a valid wrong answer, it uses `Fraction`
+to compare exact values with possible wrong answers.
+
+| Topic | Possible mistakes |
+|---|---|
+| Whole numbers | Miss a carry from ones to tens or count tens as ones |
+| Fractions | Add the numerators and denominators separately |
+| Decimals | Move a decimal point one place in a term or the sum |
+| Percentages | Skip division by 100 or divide by the rate |
+| Ratios and proportions | Add the same amount or reverse the scale factor |
+| Rational numbers | Drop a minus sign or reverse the sign of the sum |
+| Linear equations | Add the constant instead of subtracting it or skip division by the coefficient |
+
+For example, enter `2/5` for `1/2 + 1/3`. The tutor gives this tip.
+
+> It looks like you added the numerators and denominators separately. Use a common denominator and add only the numerators.
+
+A single clear match gives a local tip. This skips the optional LLM review
+and needs no extra LLM call. Both practice hints stay available. A new task
+clears the old tip. Unknown mistakes and conflicting matches keep the general
+feedback. The rules cannot see the student's steps. A guess can match a rule.
+The tutor does not save a history of mistake types.
+
+### Week 16 evaluation
+
+The final offline review gave **231 passing Python tests** (192 before the
+change, 39 new cases), **10 passing JavaScript starter tests** and **4/4
+guardrail scenarios**. The browser checks covered one pattern per topic
+and the general feedback for an unknown mistake. See the
+[Week 16 evaluation report](reports/evaluation-report.md) for the reported
+live results, recorded L02 steps, separate offline trace and test limits.
 
 ## Project calendar
 
