@@ -20,6 +20,7 @@ from src.agent import (
 )
 from src.learning_materials import LearningMaterial, get_learning_material
 from src.math_tools import check_answer, problem_hints, question_answer
+from src.mistake_detection import mistake_tip
 from src.student_progress import Difficulty, ProgressStore, StudentProgress
 from src.topics import TOPIC_GRADES, Topic, learning_request, practice_request
 
@@ -403,7 +404,14 @@ class MathTutor:
             and update["tool_calls"] < self._max_tool_calls
             and state["steps"] + 3 < self._max_steps
         )
-        if update["model_calls"] + reserve < self._max_model_calls:
+        # Заменяем необязательный обзор модели локальной подсказкой после проверки ответа
+        diagnosis = None
+        if goal == "submit_answer" and VERIFICATION_OUTCOMES[result["message"]] == "incorrect":
+            problem = state["active_problem"]
+            diagnosis = mistake_tip(problem["question"], problem["topic"], state["student_input"])
+        if diagnosis:
+            update["tip"] = diagnosis
+        elif update["model_calls"] + reserve < self._max_model_calls:
             topic = state["active_problem"]["topic"] if goal == "submit_answer" else result["topic"]
             update["tip"] = self._review_tool_result(goal, result, topic)
             update["model_calls"] += 1

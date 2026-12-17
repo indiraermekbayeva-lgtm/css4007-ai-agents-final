@@ -12,7 +12,12 @@ _EXPONENT = re.compile(r"[eE]([+-]?[\d_]+)\s*$")
 _MIXED_NUMBER = re.compile(r"([+-]?)([0-9]+)(?: +([0-9]+/[0-9]+)| ?\(([0-9]+/[0-9]+)\))")
 
 
-def _answer_value(value):
+def answer_value(value):
+    # Ограничиваем показатель степени до преобразования в Fraction
+    exponent = _EXPONENT.search(value) if isinstance(value, str) else None
+    if exponent and abs(int(exponent[1])) > 1000:
+        raise ValueError("Invalid answer format.")
+
     # Применяем знак ко всему смешанному числу
     match = _MIXED_NUMBER.fullmatch(value.strip()) if isinstance(value, str) else None
     if match is None:
@@ -52,13 +57,8 @@ def generate_problem(difficulty="easy"):
 # Проверяем ответ ученика
 def check_answer(student_answer, correct_answer):
     try:
-        # Ограничиваем показатель степени перед преобразованием в Fraction
-        exponent = _EXPONENT.search(student_answer) if isinstance(student_answer, str) else None
-        if exponent and abs(int(exponent[1])) > 1000:
-            return {"is_correct": False, "message": "Invalid answer format."}
-
         # Преобразуем ответы в числа или дроби
-        student_value = _answer_value(student_answer)
+        student_value = answer_value(student_answer)
         correct_value = Fraction(correct_answer)
 
         # Сравниваем значения
@@ -148,7 +148,7 @@ _FORMS = {
 }
 
 
-def _question_parts(question: str, topic: Topic) -> tuple[str, ...]:
+def question_parts(question: str, topic: Topic) -> tuple[str, ...]:
     match = re.fullmatch(_FORMS[topic], question)
     if match is None:
         raise ValueError("Invalid math question.")
@@ -156,7 +156,7 @@ def _question_parts(question: str, topic: Topic) -> tuple[str, ...]:
 
 
 def question_answer(question: str, topic: Topic) -> str:
-    a, b, *rest = map(Fraction, _question_parts(question, topic))
+    a, b, *rest = map(Fraction, question_parts(question, topic))
     if topic == "percentages":
         return str(a * b / 100)
     if topic == "ratios_and_proportions":
@@ -168,7 +168,7 @@ def question_answer(question: str, topic: Topic) -> str:
 
 def problem_hints(question: str, topic: Topic) -> tuple[str, str]:
     # Строим подсказки из условия, не вычисляя и не читая эталонный ответ
-    a, b, *rest = _question_parts(question, topic)
+    a, b, *rest = question_parts(question, topic)
     if topic == "whole_numbers":
         return (
             f"Write {a} above {b}. Line up the ones digits.",

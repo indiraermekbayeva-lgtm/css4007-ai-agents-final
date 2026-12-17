@@ -904,3 +904,67 @@ def test_explicit_easy_starts_a_fresh_adaptive_streak_and_keeps_counts(practice)
         current_difficulty="medium", streak=0,
         correct_answers=17, incorrect_answers=3, completed_problems=17,
     )
+
+
+def test_terminal_specific_feedback_stays_local(terminal, monkeypatch, capsys, caplog):
+    run, path, model = terminal
+    monkeypatch.setattr(agent, "generate_fraction_problem", lambda difficulty: {
+        "question": "1/2 + 1/3 = ?", "correct_answer": "5/6",
+        "difficulty": difficulty, "topic": "fractions",
+    })
+    commands = iter(("Fractions", "2/5", "/quit"))
+    monkeypatch.setattr("builtins.input", lambda prompt: next(commands))
+    caplog.set_level("INFO", logger="src.tool_agent")
+    run()
+    assert capsys.readouterr().out.splitlines() == [
+        "1/2 + 1/3 = ?", "Incorrect answer. Try again!",
+        "It looks like you added the numerators and denominators separately. "
+        "Use a common denominator and add only the numerators.",
+    ]
+    assert model.invoke.call_count == 2
+    assert model.base_model.invoke.call_count == 1
+    assert "5/6" not in str(model.mock_calls)
+    for private in ("5/6", "2/5", "numerators"):
+        assert private not in caplog.text
+    stop = json.loads(caplog.records[-1].message)
+    assert stop["reason"] == "wait_for_retry"
+    assert (stop["model_calls"], stop["tool_calls"], stop["steps"]) == (1, 1, 4)
+    assert ProgressStore(path).load().incorrect_answers == 1
+
+
+def test_mistake_only_after_verified_wrong_answer(practice, monkeypatch):
+    from src import tool_agent
+
+    path, model, _ = practice
+    detect = Mock(wraps=tool_agent.mistake_tip)
+    monkeypatch.setattr(tool_agent, "mistake_tip", detect)
+    monkeypatch.setattr(agent, "generate_fraction_problem", lambda difficulty: {
+        "question": "5/6 + 5/6 = ?", "correct_answer": "5/3",
+        "difficulty": difficulty, "topic": "fractions",
+    })
+    store = ProgressStore(path)
+    store.save(StudentProgress(current_difficulty="medium"))
+    tutor = MathTutor(model.base_model, progress_path=path, max_model_calls=1)
+    question = tutor.request_problem("Fractions")
+    tutor.reveal_hint()
+    hints = tutor.revealed_hints
+    assert tutor.submit_answer("1/0") == "Invalid answer format."
+    with monkeypatch.context() as patch:
+        patch.setattr(agent._problem_store, "verify", Mock(return_value={
+            "is_correct": False, "message": "Incorrect answer. Try again!",
+        }))
+        assert tutor.submit_answer("5/3") == "The math tool failed. Try again."
+    detect.assert_not_called()
+    assert store.load() == StudentProgress(current_difficulty="medium")
+    for answer in ("10/12", "5/6"):
+        assert "numerators and denominators" in tutor.submit_answer(answer)
+        assert tutor.active_question == question
+        assert tutor.revealed_hints == hints
+    assert store.load() == StudentProgress(incorrect_answers=2, current_difficulty="easy")
+    assert tutor.submit_answer("1 2/3") == "Correct answer!"
+    assert detect.call_count == 2
+    assert not tutor.has_active_problem
+    assert store.load() == StudentProgress(
+        incorrect_answers=2, correct_answers=1, completed_problems=1, streak=1,
+    )
+    model.base_model.invoke.assert_not_called()

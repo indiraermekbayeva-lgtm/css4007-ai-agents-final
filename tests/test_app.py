@@ -324,3 +324,32 @@ def test_chat_preserves_valid_superscripts():
     assert format_chat_reply(r"\[\frac{x^2}{y^3}\]") == (
         "\n\n$$\n" + r"\frac{x^2}{y^3}" + "\n$$\n\n"
     )
+
+
+def test_practice_shows_local_mistake_and_clears_it_on_new_problem(web, monkeypatch):
+    app, path, _, model = web
+    questions = iter([("1/2 + 1/3 = ?", "5/6"), ("1/4 + 1/2 = ?", "3/4")])
+
+    def generate(difficulty):
+        question, answer = next(questions)
+        return dict(question=question, correct_answer=answer, difficulty=difficulty, topic="fractions")
+
+    monkeypatch.setattr(agent, "generate_fraction_problem", generate)
+    go_to(app, "Practice")
+    app.selectbox(key="practice_topic").set_value("fractions").run()
+    app.button(key="generate_problem").click().run()
+    app.text_input[0].set_value("2/5")
+    next(button for button in app.button if button.label == "Check answer").click().run()
+    assert not app.exception
+    assert app.warning[0].value == "Not quite. Take another look and try again."
+    assert app.text[0].value == (
+        "It looks like you added the numerators and denominators separately. "
+        "Use a common denominator and add only the numerators."
+    )
+    assert model.invoke.call_count == 1
+    assert model.bind_tools.return_value.invoke.call_count == 2
+    assert ProgressStore(path).load().incorrect_answers == 1
+    app.button(key="generate_problem").click().run()
+    assert not app.exception and not app.warning
+    assert app.session_state["tutor"].active_question == "1/4 + 1/2 = ?"
+    assert all("numerators" not in item.value for item in app.text)
