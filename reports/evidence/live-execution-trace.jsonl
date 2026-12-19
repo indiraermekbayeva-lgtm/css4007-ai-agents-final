@@ -1,0 +1,35 @@
+{"event": "session", "configured_model": "gpt-6-luna", "utc": "2026-12-19T15:12:26.616712+00:00", "fresh_profile": true}
+{"event": "practice_goal", "topic": "linear_equations", "requested_difficulty": "medium"}
+{"event": "start", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "continue_practice": false}
+{"event": "step", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "node": "plan", "step": 1}
+{"event": "route", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "node": "plan", "next_node": "execute_tool"}
+{"event": "step", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "node": "execute_tool", "step": 2}
+{"event": "tool_started", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "tool": "create_math_problem", "arguments": {"difficulty": "medium", "topic": "linear_equations"}, "attempt": 1}
+{"event": "tool_completed", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "tool": "create_math_problem", "outcome": {"status": "problem_created", "topic": "linear_equations", "difficulty": "medium"}}
+{"event": "review_completed", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "tip_shown": false}
+{"event": "route", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "node": "execute_tool", "next_node": "__end__"}
+{"event": "state_changed", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "node": "execute_tool", "changes": {"active_problem": "set", "starting_difficulty": "medium"}}
+{"event": "stop", "run_id": "b53f2b8eb1f74542bd377a1c7fac5919", "goal": "request_problem", "reason": "problem_ready", "outcome": "completed", "steps": 2, "tool_calls": 1, "model_calls": 2, "retries": 0}
+{"event": "start", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "continue_practice": true}
+{"event": "step", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "plan", "step": 1}
+{"event": "route", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "plan", "next_node": "execute_tool"}
+{"event": "step", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "execute_tool", "step": 2}
+{"event": "tool_started", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "tool": "verify_math_answer", "arguments": {}, "attempt": 1, "context_matched": true, "redacted_arguments": ["problem_id", "student_answer"]}
+{"event": "tool_completed", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "tool": "verify_math_answer", "outcome": {"status": "correct"}}
+{"event": "review_completed", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "tip_shown": false}
+{"event": "route", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "execute_tool", "next_node": "update_progress"}
+{"event": "step", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "update_progress", "step": 3}
+{"event": "progress_saved", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "correct": true, "difficulty": "medium"}
+{"event": "route", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "update_progress", "next_node": "decide"}
+{"event": "state_changed", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "node": "update_progress", "changes": {"active_problem": "cleared", "progress": "recorded", "starting_difficulty": null}}
+{"event": "step", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "decide", "step": 4}
+{"event": "decision", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "action": "prepare_next_problem"}
+{"event": "route", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "node": "decide", "next_node": "execute_tool"}
+{"event": "state_changed", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "node": "decide", "changes": {"workflow_goal": "next_problem"}}
+{"event": "step", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "next_problem", "node": "execute_tool", "step": 5}
+{"event": "tool_started", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "next_problem", "tool": "create_math_problem", "arguments": {"difficulty": "medium", "topic": "linear_equations"}, "attempt": 1}
+{"event": "tool_completed", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "next_problem", "tool": "create_math_problem", "outcome": {"status": "problem_created", "topic": "linear_equations", "difficulty": "medium"}}
+{"event": "review_completed", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "next_problem", "tip_shown": false}
+{"event": "route", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "next_problem", "node": "execute_tool", "next_node": "__end__"}
+{"event": "state_changed", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "node": "execute_tool", "changes": {"active_problem": "set"}}
+{"event": "stop", "run_id": "ad57eff62c1f43fdb6210b5bf030e391", "goal": "submit_answer", "reason": "problem_ready", "outcome": "completed", "steps": 5, "tool_calls": 2, "model_calls": 4, "retries": 0}
