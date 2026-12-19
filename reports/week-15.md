@@ -16,9 +16,12 @@
 
 ## Important Commits
 
-- `Implement Week 15 reliability and guardrails`
-- `Expand Math Tutor knowledge base and adaptive practice`
-- `Add Streamlit interface and guided math practice`
+- 2026-12-08 — [`70e97469c696f90f924c43d0db3ffcfc5136a101`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/70e97469c696f90f924c43d0db3ffcfc5136a101)
+  Implement Week 15 reliability and guardrails.
+- 2026-12-09 — [`095640128dfe37779fed5a764a73b220ac4bd781`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/095640128dfe37779fed5a764a73b220ac4bd781)
+  Expand Math Tutor knowledge base and adaptive practice.
+- 2026-12-09 — [`989633e936f0a1207976091be8ec2f619ba963b9`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/989633e936f0a1207976091be8ec2f619ba963b9)
+  Add Streamlit interface and guided math practice.
 
 ## Current Functionality
 

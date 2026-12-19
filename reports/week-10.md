@@ -16,9 +16,8 @@
 
 ## Important Commits
 
-- Commit hash: 082cf2b
-- Description: Add AI Math Tutor project proposal and initial report
-- Link: https://github.com/ТВОЙ-ЛОГИН/css4007-ai-agents-final/commit/082cf2b
+- 2026-11-09 — [`082cf2b001221abd6d3e0646eb210692a0a79ede`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/082cf2b001221abd6d3e0646eb210692a0a79ede)
+  Add AI Math Tutor project proposal and initial report.
 
 
 ## Current Functionality

@@ -14,9 +14,14 @@
 
 ## Important Commits
 
-- `3a643a8` — Add initial LLM integration for AI Math Tutor.
+- 2026-11-16 — [`0cb212dec53da62182df87e553b708e723dbcc95`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/0cb212dec53da62182df87e553b708e723dbcc95)
+  Update proposed LLM model selection.
+- 2026-11-16 — [`3a643a83adc6ece4cc70fb9aff7472376a91eacd`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/3a643a83adc6ece4cc70fb9aff7472376a91eacd)
+  Add initial LLM integration for AI Math Tutor.
+- 2026-11-16 — [`d83bc5de6a7d198c13b8e44cd1854a6219308194`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/d83bc5de6a7d198c13b8e44cd1854a6219308194)
+  Complete Week 11 progress report.
 
-This commit includes the Python LLM client and updates to the Week 10 report.
+Commit `3a643a8` added the Python LLM client and updated the Week 10 report.
 
 ## Current Functionality
 

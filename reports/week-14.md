@@ -13,7 +13,8 @@
 
 ## Important Commits
 
-Complete Week 14 agent workflow and research paper selection.
+- 2026-12-01 — [`f671d8f6d1a2c9564ab6ac6c9188bb97cd3ec5cd`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/f671d8f6d1a2c9564ab6ac6c9188bb97cd3ec5cd)
+  Complete Week 14 agent workflow and research paper selection.
 
 ## Current Functionality
 

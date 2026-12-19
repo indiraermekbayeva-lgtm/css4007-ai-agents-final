@@ -16,13 +16,21 @@
   It lists the live results I reported and my notes from L02.
   It also shows a separate offline trace with a mock model.
   I used Codex to help with code, tests, review and documentation.
+- I studied the [PDEU-Bench paper](paper-selection.md). I studied the methods,
+  figures, evaluation metrics and experiment results. I also studied how the
+  authors tried to improve the results, how they checked errors and what
+  limits the study has.
+- I prepared 10 slides in English for my paper presentation.
+  I saved the presentation outside the repository.
 
 ## Important Commits
 
-- Baseline: `989633e` — Add Streamlit interface and guided math practice.
-  This commit is from Week 15.
-- Week 16: [`b753ea44ac36cff1c6056e329d3c31b4fe46ab56`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/b753ea44ac36cff1c6056e329d3c31b4fe46ab56)
-  — Implement rule-based mistake detection and regression tests.
+- Week 15 baseline, 2026-12-09 — [`989633e936f0a1207976091be8ec2f619ba963b9`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/989633e936f0a1207976091be8ec2f619ba963b9)
+  Add Streamlit interface and guided math practice.
+- 2026-12-18 — [`b753ea44ac36cff1c6056e329d3c31b4fe46ab56`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/b753ea44ac36cff1c6056e329d3c31b4fe46ab56)
+  Implement rule-based mistake detection and regression tests.
+- 2026-12-18 — [`aecc21717fcede2ee422e97fb368dc1191031d22`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/aecc21717fcede2ee422e97fb368dc1191031d22)
+  Document Week 16 evaluation results and improvements.
 
 ## Current Functionality
 
@@ -50,11 +58,8 @@ A wrong answer can suggest a mistake. It cannot prove how a student worked.
 Mock tests let me repeat errors safely. Live tests helped me check the API
 and the full workflow. I also learned to check the saved result after a turn.
 
-### Remaining task for Week 16
-
-I still need to prepare the [research paper presentation](paper-selection.md).
-
 ## Next Week
 
+I still need to practice my talk and prepare for the project defense.
 In Week 17, I will finish the final report and prepare the live demo. I will show a
 full practice turn and explain how the guardrails stop unsafe actions.

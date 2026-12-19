@@ -12,10 +12,17 @@
 
 ## Important Commits
 
-- `f4c4fa1` — Add math tools and automated tests.
-- `4f77a98` — Add fraction problems and guardrail tests.
+- 2026-11-16 — [`f4c4fa147e7f29131b903f176e1e6ca648634b65`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/f4c4fa147e7f29131b903f176e1e6ca648634b65)
+  Add math tools and automated tests.
+- 2026-11-16 — [`4f77a98f554da2d419416ab366ed9a475e37a91c`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/4f77a98f554da2d419416ab366ed9a475e37a91c)
+  Add fraction problems and guardrail tests.
+- 2026-11-16 — [`e49679c02c015301ce3206bd92f0d1e4c4d05df7`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/e49679c02c015301ce3206bd92f0d1e4c4d05df7)
+  Complete Week 12 math tutor progress and secure verification.
+- 2026-11-16 — [`cbf234f9b452208f71006708e1b9ced890868bb6`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/cbf234f9b452208f71006708e1b9ced890868bb6)
+  Simplify Week 12 report to A2 English.
 
-These commit hashes and titles were checked in local Git history. The first version of this report did not list a commit for the new problem-store and prompt changes. These changes are now in commit `e49679c02c015301ce3206bd92f0d1e4c4d05df7` — Complete Week 12 math tutor progress and secure verification.
+I checked the hashes and titles in Git. The first report did not list the
+commit for the problem store and prompt changes. Commit `e49679c` includes them.
 
 ## Current Functionality
 
