@@ -5,10 +5,9 @@ Week 17 runs from 21 to 22 December. This report covers work done by 20 December
 
 ## Completed Work
 
-I reviewed the [final submission rules](../README.md#submission-requirements)
-and the [Advanced Track A requirements](../A.md). I checked the weekly reports
-and fixed the commit links. I prepared and reviewed the [Final Report](final-report.md).
-I checked all nine sections, the links and the test results against the records.
+I checked the [submission rules](../README.md#submission-requirements)
+and the [Advanced Track A requirements](../A.md). I fixed the weekly
+commit links and wrote the [Final Report](final-report.md).
 
 On 19 December, I used a fresh test profile for a live session with
 `gpt-6-luna`. I checked both runs in the [execution trace](evidence/live-execution-trace.jsonl).
@@ -28,26 +27,26 @@ at the same level. I did not need to ask for the next task.
 - All 231 Python tests and 10 JavaScript starter tests passed.
 - The proposal and all eight weekly reports passed their checks.
   The full project check with `REQUIRED_WEEK=17` also passed.
-- All 29 relative links in this report and the Final Report worked.
-- All 35 events in the live trace stayed the same. The SHA-256 checksum matched.
-- I found no private files in the pending changes. `git diff --check` passed.
 
 ## Important Commits
 
-Week 17 has not started. The final commit and its SHA are pending.
+- 20 December 2026 — [`d0c656c71c58c7d17f9e4064b9e159e081afa935`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/d0c656c71c58c7d17f9e4064b9e159e081afa935)
+  I updated both reports and added the live execution trace.
 
 ## Current Functionality
 
 AI Math Tutor works in Streamlit and the CLI. It has seven topics and three
 levels. Students can read lessons, ask questions and practice. The tutor
-accepts mixed numbers and gives up to two hints per task. LangGraph tracks
-each step. The LLM selects tools. Python checks the math and uses rules to
-change the level and find 12 common mistake patterns.
+accepts mixed numbers. In Streamlit Practice, students can get up to two
+hints per task. LangGraph tracks each step. The LLM selects tools.
+Python checks the math. It uses rules to change the level and find
+12 common mistake patterns.
 
 The [Week 16 evaluation](evaluation-report.md) recorded 192 passing Python
 tests before the change and 231 after 39 new cases. All 10 JavaScript
 starter tests passed. All 50 offline cases passed across 20 scenarios,
-including four guardrail scenarios. I reported 12/12 live scenarios passed.
+including four guardrail scenarios. All 12 live checks passed.
+I also prepared 10 slides for my talk on [PDEU-Bench](paper-selection.md).
 In 4,200 extra checks, the tutor gave no wrong specific tip. These checks
 did not test math accuracy with a second method.
 
@@ -74,9 +73,5 @@ why the agent continued or stopped without showing private answers.
 
 ## Next Week
 
-Final submission and the project defense are pending. I still need to
-create and push the final commit and submit the fork URL and full SHA.
-
-I still need to practice my 5–7 minute talk with my 10 English slides on
-[PDEU-Bench](paper-selection.md). I need to show the live workflow, explain
-the guardrails, take the guardrail challenge and defend the project.
+There are no more development weeks. In the future, I could add a separate
+level for each topic and help students check each step of their work.

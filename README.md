@@ -96,10 +96,12 @@ LangGraph keeps the goal, public problem, progress, and limits in typed state.
 It checks the input and plans the first action. The model selects a tool.
 Python checks the tool name and arguments before it runs the tool. After a valid
 answer, Python saves progress and chooses the next action. A wrong answer keeps
-the same problem. A correct answer in terminal practice opens a new problem on
-the same topic in the same turn. The model sees the check result and the new
-difficulty before it selects the next tool. Python uses the saved difficulty
-when the student does not ask for a level.
+the same problem. After a correct answer, the CLI and Streamlit Practice
+can make the next problem on the same topic in the same turn. The tutor
+needs enough steps, tool calls and model calls. The tool must also succeed.
+If it fails, the student keeps the saved progress. The model sees the check
+result and the new difficulty before it selects the next tool. Python uses
+the saved difficulty when the student does not ask for a level.
 
 When Python finds one clear mistake, it gives a specific tip and skips the
 optional LLM review. Otherwise, the model can review the public tool result
@@ -114,7 +116,7 @@ fails, the tutor stops or skips the optional tip.
 
 Python checks each new question against the saved answer. It also checks the
 math when the student submits an answer. After saving progress, it reads it
-back. If a next problem fails, the tutor keeps any confirmed progress.
+back.
 `MathTutor.last_outcome` and the stop log use `completed`,
 `partially_completed`, `failed`, or `unverified`. The terminal labels free-text
 math explanations as unverified.

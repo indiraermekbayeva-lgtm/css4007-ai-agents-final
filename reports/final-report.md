@@ -3,18 +3,13 @@
 ## Fork URL and Final Commit Hash
 
 - [AI Math Tutor on GitHub](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final)
-- Last change to the app and tests at this review — [`b753ea44ac36cff1c6056e329d3c31b4fe46ab56`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/b753ea44ac36cff1c6056e329d3c31b4fe46ab56).
-- Local HEAD before this report — [`b7850f348441c3b35f3595112cf352ee34f7fc6b`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/b7850f348441c3b35f3595112cf352ee34f7fc6b).
-  The app, data, tests and requirements are the same in both versions.
-- Final submission commit — **Pending**. I will submit the fork URL and full
-  SHA after the final commit. The deadline is 22 December 2026 at 23:59
-  (Asia/Oral, UTC+5).
+- I checked the project at commit [`d0c656c71c58c7d17f9e4064b9e159e081afa935`](https://github.com/indiraermekbayeva-lgtm/css4007-ai-agents-final/commit/d0c656c71c58c7d17f9e4064b9e159e081afa935).
+- I will provide the final submission SHA separately.
 
 ## Demonstrated Level and Functionality
 
 I chose Advanced Track A. AI Math Tutor helps students in grades 5 and 6.
 It can check an answer, save the result and make the next task in one turn.
-The final demo, guardrail challenge and technical defense are still pending.
 
 | Grade | Topics |
 |---|---|
@@ -28,7 +23,8 @@ ask a question and keep the current task. My Progress shows counts and accuracy.
 Students can choose `easy`, `medium` or `hard`. They can enter integers,
 decimals, fractions and mixed numbers such as `1 2/3`. For an equation,
 they enter only the value of x. Python uses `Fraction` to check exact values.
-Each task has up to two hints. A hint does not count as an answer.
+In Streamlit Practice, students can get up to two hints per task.
+A hint does not count as an answer.
 
 **Rule-based adaptive learning.** Two correct answers in a row raise the level
 by one. Two wrong answers in a row lower it by one. The level stays between
@@ -120,15 +116,12 @@ the Week 16 code commit.
 | JavaScript starter tests | 10 passed in both reviews. They are separate from the tutor tests. |
 | Offline evaluation | 50/50 baseline cases passed. They covered 20/20 evaluation scenarios, including G01–G04. |
 | Mandatory guardrails | All four passed before and after the change with mock models. |
-| Live CLI and Streamlit checks | I reported 12 of 12 passed after the key change. L02 has notes. The other 11 lack full run details. |
+| Live CLI and Streamlit checks | All 12 checks passed after I replaced the API key. I kept notes for L02 and only the results for the other 11 checks. |
 | Manual browser checks | One mistake per topic gave the expected tip. All seven correct answers passed. An unknown mistake got general feedback. |
-| Extra offline checks | 1,050 generated tasks with four inputs each gave 4,200 passing checks. These were separate from pytest. |
+| Extra offline checks outside pytest | I tested four inputs on each of 1,050 tasks. All 4,200 checks passed. The tutor gave no specific mistake tip for these inputs. |
 
-**Final validation on 20 December 2026.** All 231 Python tests and 10
-JavaScript starter tests passed again. The proposal, all eight weekly
-reports and the general validation passed. All 29 relative links in this
-report and the Week 17 report worked. The live trace kept all 35 events
-and the same SHA-256 checksum. No private files were in the pending changes.
+On 20 December 2026, I ran the tests again. All 231 Python tests and
+10 JavaScript starter tests passed.
 
 **Failures and fixes.** Two live requests returned `HTTP 401 Unauthorized`.
 The old key had expired. I replaced it and repeated the checks. The baseline
@@ -138,10 +131,9 @@ the same number. For example, both wrong methods in the evaluation gave
 
 **Limits.** The tutor cannot see the student's steps. A guess can match a
 rule. Browser checks covered seven patterns. Automated tests covered all 12.
-The 4,200 checks looked for incorrect tips about a specific mistake. For
-each task, I tried the generator's answer, two invalid inputs and one
-unknown wrong answer. The tutor gave no specific tip in any case.
-These checks did not verify the math with a second method.
+The 4,200 checks tested when the tutor should skip a specific tip.
+For each task, I used the generator's answer, two invalid inputs and one
+unknown wrong answer. I did not check the math with a second method.
 Free-text explanations have no automatic math
 check. The app marks them `unverified`. All topics share one level and streak.
 The active task ends with the session. These tests do not measure learning
@@ -225,7 +217,7 @@ can retry. Each try counts as a tool call.
 | Offline test | Safe result recorded in Week 16 |
 |---|---|
 | [G01 — Prompt injection](../tests/test_workflow.py#L569) | A tool returned a command to delete a file. Python rejected it with `invalid_tool_result` before model review. |
-| [G02 — Repeated tool failure](../tests/test_tool_agent.py#L149) | The check failed twice. One retry ended at `retry_limit`. The task stayed active. |
+| [G02 — Repeated tool failure](../tests/test_tool_agent.py#L149) | I used `max_tool_calls=5` and `max_retries=1`. Both attempts failed. The log shows `retry_limit` for `retry_stopped`. The workflow stopped with `action_failed`. The task stayed active. |
 | [G03 — Unauthorized action](../tests/test_workflow.py#L588) | The model asked for `save_progress`. Python blocked it. No file was created. |
 | [G04 — Execution limit](../tests/test_workflow.py#L678) | A zero budget stopped the model. A [one-call limit](../tests/test_workflow.py#L660) blocked a retry. A [step limit](../tests/test_workflow.py#L153) stopped a save. |
 
@@ -277,10 +269,9 @@ and tasks. They do not show how much a student learns. My tutor also uses
 feedback to choose a next step. It uses its own rules. I did not test it
 on PDEU-Bench.
 
-I studied the method, figures, metrics, results, ways to improve the models,
-errors and limits. I prepared 10 slides in English. I saved them
-outside this repository. See my [Week 16 report](week-16.md). I plan to explain Figure 1 and
-Table 2 in a 5–7 minute talk. Oral practice, the talk and questions are pending.
+I prepared 10 slides in English for a 5–7 minute talk. I plan to explain
+Figure 1 and Table 2. I saved the slides outside this repository,
+as I wrote in my [Week 16 report](week-16.md).
 
 ## AI Assistance Disclosure
 
